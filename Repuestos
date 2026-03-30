@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>RESPUESTOS AUTOMOTRIZ ÁLVAREZ</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4}
+header{background:#d62828;color:white;padding:15px;display:flex;justify-content:space-between}
+.grid{display:flex;flex-wrap:wrap;gap:20px;padding:20px}
+.card{background:white;padding:15px;width:200px;border-radius:10px;text-align:center}
+button{background:#ff3c00;color:white;border:none;padding:10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚗 RESPUESTOS AUTOMOTRIZ ÁLVAREZ</h1>
+</header>
+
+<div class="grid" id="productos"></div>
+
+<script>
+const productos=[
+{nombre:"Filtro Toyota",precio:30},
+{nombre:"Pastillas de freno",precio:90},
+{nombre:"Batería 12V",precio:250}
+];
+
+let carrito=[];
+
+function mostrar(){
+let html="";
+productos.forEach(p=>{
+html+=`
+<div class="card">
+<h3>${p.nombre}</h3>
+<p>S/ ${p.precio}</p>
+<button onclick="agregar('${p.nombre}',${p.precio})">Comprar</button>
+</div>`;
+});
+document.getElementById("productos").innerHTML=html;
+}
+
+function agregar(n,p){
+carrito.push({n,p});
+let msg="Hola quiero comprar:%0A";
+carrito.forEach(i=>{
+msg+=`- ${i.n} S/ ${i.p}%0A`;
+});
+window.open(`https://wa.me/51931181978?text=${msg}`);
+}
+
+mostrar();
+</script>
+
+</body>
+</html>
